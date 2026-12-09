@@ -2,6 +2,8 @@
 
 Documentação e scripts para transformar TV boxes genéricas com SoC Rockchip RK322x, que vêm com Android, em servidores Linux com Access Point Wi-Fi e internet compartilhada por NAT. O passo a passo foi feito e testado em quatro modelos de TV box.
 
+> **Duas famílias de SoC.** O caminho manual descrito aqui (Armbian + scripts) é o da família Rockchip RK322x. A família Allwinner H6 (H10, TX8) não usa esse caminho: roda a imagem do [chonOS](https://os.chon.group) já construída, com o Wi-Fi identificado e compilado no primeiro boot. Veja o [doc 05](docs/05-h6-allwinner.md).
+
 ## O que dá trabalho
 
 TV boxes iguais por fora trazem chips Wi-Fi diferentes por dentro, e o driver do fabricante só existe para o kernel 4.4. No kernel 6.x, o chip SSV6X5X precisa de um driver externo compilado via DKMS, enquanto o RSV6200A usa o `ssv6051`, que já vem no kernel. Instalar o driver errado faz o chip falhar sem uma mensagem clara.
@@ -117,7 +119,8 @@ tv-box-linux/
 │   ├── 02-instalacao-armbian.md
 │   ├── 03-driver-wifi-ssv6x5x.md
 │   ├── 03b-driver-wifi-rsv6200a.md
-│   └── 04-access-point.md
+│   ├── 04-access-point.md
+│   └── 05-h6-allwinner.md          família Allwinner H6 (H10, TX8)
 ├── configs/
 │   ├── hostapd.conf
 │   ├── dnsmasq.conf
@@ -143,6 +146,7 @@ O bloqueio do `ssv6x5x`, usado nas unidades RSV6200A, não fica em `configs/`: o
 | [03 Driver SSV6X5X](docs/03-driver-wifi-ssv6x5x.md) | chip SSV6501P/SV6256P: DKMS e blacklist do `ssv6051` |
 | [03b Driver RSV6200A](docs/03b-driver-wifi-rsv6200a.md) | chip RSV6200A: driver nativo `ssv6051` e blacklist do `ssv6x5x` |
 | [04 Access Point](docs/04-access-point.md) | hostapd, dnsmasq, NAT, `ip_forward`, NetworkManager e timing de boot |
+| [05 Allwinner H6](docs/05-h6-allwinner.md) | família H6 (H10, TX8): imagem chonOS, DKMS no primeiro boot, instalador de eMMC e diagnóstico |
 
 ## O que foi validado
 
